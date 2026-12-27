@@ -118,8 +118,58 @@
     top: 0;
     z-index: 20;
     background: var(--ground);
-    padding: 6px 0 12px;
+    padding: 6px 0 10px;
     min-width: 0;
+    border-bottom: 1px solid transparent;
+  }
+  .tabs-wrap.has-quickbar {
+    padding-bottom: 8px;
+    border-bottom-color: var(--line);
+    box-shadow: 0 4px 12px rgba(17, 24, 39, 0.05);
+  }
+  .complaint-quickbar {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px solid var(--line);
+  }
+  .complaint-quickbar[hidden] {
+    display: none;
+  }
+  .complaint-quickbar-note {
+    grid-column: 1 / -1;
+    margin: 2px 0 0;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.4;
+    color: var(--quiet);
+    text-align: center;
+    letter-spacing: -0.02em;
+  }
+  .complaint-quickbar .quicklink {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    min-height: 46px;
+    padding: 0 2px;
+    border-radius: 10px;
+    border: 1.5px solid var(--blue);
+    background: var(--blue);
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: -0.05em;
+    text-decoration: none;
+    white-space: nowrap;
+    box-shadow: 0 2px 6px rgba(21, 88, 176, 0.22);
+    transition: transform 120ms ease-out, opacity 120ms ease-out;
+  }
+  .complaint-quickbar .quicklink:active {
+    transform: scale(0.97);
+    opacity: 0.88;
   }
   .tabs {
     display: grid;
@@ -434,9 +484,9 @@
     position: sticky;
     top: 0;
     z-index: 20;
-    background: var(--bg);
-    padding-top: 6px;
-    padding-bottom: 10px;
+    background: var(--ground);
+    padding-top: 4px;
+    padding-bottom: 6px;
   }
   .tab {
     font-size: 14.5px;
@@ -853,6 +903,12 @@
       <button type="button" class="tab tab-info" data-tab="faq">자주하는 질문</button>
       <button type="button" class="tab tab-action tab-red" data-tab="complaints">민원넣기</button>
       <button type="button" class="tab tab-action tab-red" data-tab="withdraw">철회서/반대서 제출</button>
+    </div>
+    <div class="complaint-quickbar" id="complaint-quickbar" aria-label="민원 접수처 바로가기" hidden>
+      <a class="quicklink" href="https://www.epeople.go.kr" target="_blank" rel="noopener">국민신문고 ↗</a>
+      <a class="quicklink" href="https://eungdapso.seoul.go.kr" target="_blank" rel="noopener">서울응답소 ↗</a>
+      <a class="quicklink" href="https://www.ydp.go.kr/mayor/selectTnMlrdCvplListU.do?key=5748" target="_blank" rel="noopener">영등포구청장 ↗</a>
+      <p class="complaint-quickbar-note">위의 탭을 누르면 해당 페이지로 바로 연결됩니다.</p>
     </div>
   </nav>
 
@@ -1773,14 +1829,24 @@ showToast(ok ? (label + " 복사했어요") : "복사에 실패했어요");
   // Tabs
   var tabs = document.querySelectorAll(".tab");
   var panels = document.querySelectorAll(".panel");
+  var tabsWrap = document.querySelector(".tabs-wrap");
+  var quickbar = document.getElementById("complaint-quickbar");
+  function syncQuickbar(target) {
+    var show = target === "complaints";
+    if (quickbar) quickbar.hidden = !show;
+    if (tabsWrap) tabsWrap.classList.toggle("has-quickbar", show);
+  }
   tabs.forEach(function (tab) {
     tab.addEventListener("click", function () {
       var target = tab.getAttribute("data-tab");
       tabs.forEach(function (t) { t.classList.toggle("active", t === tab); });
       panels.forEach(function (p) { p.classList.toggle("active", p.id === "panel-" + target); });
+      syncQuickbar(target);
       window.scrollTo({ top: 0, behavior: "smooth" });
     });
   });
+  var activeTabEl = document.querySelector(".tab.active");
+  syncQuickbar(activeTabEl ? activeTabEl.getAttribute("data-tab") : "");
   // 철회서/반대서 제출 서식 소형 탭
   var subTabs = document.querySelectorAll(".subtab");
   var formCards = document.querySelectorAll(".form-card");
