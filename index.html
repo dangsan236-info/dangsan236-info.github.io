@@ -171,6 +171,31 @@
     transform: scale(0.97);
     opacity: 0.88;
   }
+  .complaint-quickbar .quickcopy {
+    grid-column: 1 / -1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 46px;
+    padding: 0 8px;
+    border-radius: 10px;
+    border: 1.5px solid var(--blue);
+    background: var(--blue);
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: -0.05em;
+    white-space: nowrap;
+    box-shadow: 0 2px 6px rgba(21, 88, 176, 0.22);
+    cursor: pointer;
+    transition: transform 120ms ease-out, opacity 120ms ease-out;
+  }
+  .complaint-quickbar .quickcopy:active {
+    transform: scale(0.97);
+    opacity: 0.88;
+  }
   .tabs {
     display: grid;
     grid-template-columns: repeat(5, minmax(0, 1fr));
@@ -908,6 +933,7 @@
       <a class="quicklink" href="https://www.epeople.go.kr" target="_blank" rel="noopener">국민신문고 ↗</a>
       <a class="quicklink" href="https://eungdapso.seoul.go.kr" target="_blank" rel="noopener">서울응답소 ↗</a>
       <a class="quicklink" href="https://www.ydp.go.kr/mayor/selectTnMlrdCvplListU.do?key=5748" target="_blank" rel="noopener">영등포구청장 ↗</a>
+      <button type="button" class="quickcopy copy-btn" data-copy-target="mayor-phone" data-copy-label="영등포구청장 직통번호를">영등포구청장 직통번호 복사 (010-6400-8450)</button>
       <p class="complaint-quickbar-note">위의 탭을 누르면 해당 페이지로 바로 연결됩니다.</p>
     </div>
   </nav>
@@ -1156,6 +1182,9 @@
     <div class="card">
       <h2>영등포구청장 직통 구민소통폰 (문자 전용)</h2>
       <img src="mayor-sms.jpg" alt="영등포구청장 직통 구민소통폰 문자 전용 010-6400-8450" style="width:100%;height:auto;border-radius:12px;display:block;margin-top:8px;">
+      <div style="margin-top:10px;padding:12px 14px;border-radius:var(--radius-part);background:var(--fill);font-size:13.5px;line-height:1.55;text-align:center;">
+        <b>※ 문자 기재 권장</b><br>성명 · 거주동 · 민원 내용<br>소유 부동산 소재지(외지 소유주)<br><span style="color:var(--red);font-weight:700;font-size:12.5px;">※ 주민등록번호 등 민감정보 제외</span>
+      </div>
       <div class="doc-box" id="mayor-phone" style="text-align:center;font-weight:800;font-size:18px;letter-spacing:0.02em;">010-6400-8450</div>
       <div class="btn-row">
         <button type="button" class="btn primary" id="copy-mayor-btn">번호 선택 · 복사 (문자 전용)</button>
