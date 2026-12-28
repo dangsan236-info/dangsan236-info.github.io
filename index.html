@@ -76,7 +76,7 @@
     padding: 5px 16px calc(36px + env(safe-area-inset-bottom));
   }
   .hero {
-    padding: 0 2px 6px;
+    padding: 0 2px 3px;
   }
   .hero h1 {
     margin: 0;
@@ -118,7 +118,7 @@
     top: 0;
     z-index: 20;
     background: var(--ground);
-    padding: 6px 0 10px;
+    padding: 3px 0 9px;
     min-width: 0;
     border-bottom: 1px solid transparent;
   }
@@ -755,10 +755,11 @@
     .tab.tab-info {
       grid-column: span 2;
       width: 100% !important;
-      font-size: 13.5px !important;
+      font-size: clamp(13.5px, 3.7vw, 15.5px) !important;
       font-weight: 800 !important;
-      padding: 11px 2px !important;
-      min-height: 44px;
+      padding: 6px 2px !important;
+      min-height: 0;
+      line-height: 1.15;
       letter-spacing: -0.06em;
       border-radius: 9px !important;
       text-align: center !important;
@@ -769,8 +770,9 @@
       width: 100% !important;
       font-size: clamp(18px, 5.1vw, 21px) !important;
       font-weight: 900 !important;
-      padding: 15px 2px !important;
-      min-height: 60px;
+      padding: 7px 2px !important;
+      min-height: 0;
+      line-height: 1.15;
       letter-spacing: -0.06em;
       border-radius: 10px !important;
       text-align: center !important;
@@ -973,7 +975,7 @@
   <header class="hero">
     <h1>당산동1가 236 재개발 정보공유</h1>
     <p id="hero-lead" style="margin-top:6px;font-size:clamp(10px, 2.75vw, 14px);font-weight:800;line-height:1.45;letter-spacing:-0.03em;color:var(--blue);white-space:nowrap;text-align:left;">주민들의 주체적이고 올바른 선택으로 사업성 있고 성공적인 재개발을 이루기 위해<br>법령에 기반한 객관적이고 정확한 정보를 공유하고자 안내드립니다.</p>
-    <p class="muted" style="font-size:10.5px;line-height:1.45;color:var(--quiet);margin-top:6px;">※ 본 페이지는 <b>주민의 알 권리와 공공의 이익</b>을 위한 정보 정리·사실 확인 안내 자료이며, 특정 개인·단체를 비방하거나 사업의 찬반을 강요할 목적이 없습니다.</p>
+    <p class="muted" style="font-size:10.5px;line-height:1.45;color:var(--quiet);margin:3px 0 0;">※ 본 페이지는 <b>주민의 알 권리와 공공의 이익</b>을 위한 정보 정리·사실 확인 안내 자료이며, 특정 개인·단체를 비방하거나 사업의 찬반을 강요할 목적이 없습니다.</p>
   </header>
 
   <nav class="tabs-wrap" aria-label="화면 이동">
@@ -981,7 +983,7 @@
       <button type="button" class="tab tab-info active" data-tab="overview">핵심쟁점</button>
       <button type="button" class="tab tab-info" data-tab="shift">역세권장기전세란</button>
       <button type="button" class="tab tab-info" data-tab="faq">자주하는 질문</button>
-      <button type="button" class="tab tab-action tab-red" data-tab="complaints">민원넣기</button>
+      <button type="button" class="tab tab-action tab-red" data-tab="complaints">민원 제출하기</button>
       <button type="button" class="tab tab-action tab-red" data-tab="withdraw">철회서/반대서 제출</button>
     </div>
     <div class="complaint-quickbar" id="complaint-quickbar" aria-label="민원 접수처 바로가기" hidden>
