@@ -73,10 +73,10 @@
   .wrap {
     max-width: 780px;
     margin: 0 auto;
-    padding: 16px 16px calc(36px + env(safe-area-inset-bottom));
+    padding: 5px 16px calc(36px + env(safe-area-inset-bottom));
   }
   .hero {
-    padding: 6px 2px 14px;
+    padding: 0 2px 6px;
   }
   .hero h1 {
     margin: 0;
@@ -129,7 +129,7 @@
   }
   .complaint-quickbar {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 6px;
     margin-top: 8px;
     padding-top: 8px;
@@ -195,6 +195,50 @@
   .complaint-quickbar .quickcopy:active {
     transform: scale(0.97);
     opacity: 0.88;
+  }
+  .complaint-jump-card {
+    padding: 12px 12px 13px;
+    border: 1.5px solid var(--blue);
+    background: var(--blue-bg);
+  }
+  .complaint-jump-title {
+    margin: 0 0 8px;
+    font-size: 13.5px;
+    font-weight: 800;
+    color: var(--blue);
+    text-align: center;
+    letter-spacing: -0.02em;
+  }
+  .complaint-jump-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .complaint-jump-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    min-height: 44px;
+    padding: 0 2px;
+    border-radius: 10px;
+    border: 1.5px solid var(--blue);
+    background: #ffffff;
+    color: var(--blue);
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: transform 120ms ease-out, background 120ms ease-out, color 120ms ease-out;
+  }
+  .complaint-jump-btn.active {
+    background: var(--blue);
+    color: #ffffff;
+  }
+  .complaint-jump-btn:active {
+    transform: scale(0.96);
   }
   .tabs {
     display: grid;
@@ -917,7 +961,7 @@
 <div class="wrap">
   <header class="hero">
     <h1>당산동1가 236 재개발 정보공유</h1>
-    <p style="margin-top:10px;font-size:18px;font-weight:800;line-height:1.5;letter-spacing:-0.02em;color:var(--blue);">주민들의 주체적이고 올바른 선택으로<br>사업성 있고 성공적인 재개발을 이루기 위해<br>법령에 기반한 객관적이고 정확한 정보를<br>공유하고자 안내드립니다.</p>
+    <p id="hero-lead" style="margin-top:6px;font-size:clamp(10px, 2.75vw, 14px);font-weight:800;line-height:1.45;letter-spacing:-0.03em;color:var(--blue);white-space:nowrap;text-align:left;">주민들의 주체적이고 올바른 선택으로 사업성 있고 성공적인 재개발을 이루기 위해<br>법령에 기반한 객관적이고 정확한 정보를 공유하고자 안내드립니다.</p>
     <p class="muted" style="font-size:10.5px;line-height:1.45;color:var(--quiet);margin-top:6px;">※ 본 페이지는 <b>주민의 알 권리와 공공의 이익</b>을 위한 정보 정리·사실 확인 안내 자료이며, 특정 개인·단체를 비방하거나 사업의 찬반을 강요할 목적이 없습니다.</p>
   </header>
 
@@ -931,7 +975,6 @@
     </div>
     <div class="complaint-quickbar" id="complaint-quickbar" aria-label="민원 접수처 바로가기" hidden>
       <a class="quicklink" href="https://www.epeople.go.kr" target="_blank" rel="noopener">국민신문고 ↗</a>
-      <a class="quicklink" href="https://eungdapso.seoul.go.kr" target="_blank" rel="noopener">서울응답소 ↗</a>
       <a class="quicklink" href="https://www.ydp.go.kr/mayor/selectTnMlrdCvplListU.do?key=5748" target="_blank" rel="noopener">영등포구청장 ↗</a>
       <button type="button" class="quickcopy copy-btn" data-copy-target="mayor-phone" data-copy-label="영등포구청장 직통번호를">영등포구청장 직통번호 복사 (010-6400-8450)</button>
       <p class="complaint-quickbar-note">위의 탭을 누르면 해당 페이지로 바로 연결됩니다.</p>
@@ -1166,6 +1209,11 @@
   </section>
 
   <section class="panel" id="panel-complaints">
+    <div class="card complaint-jump-card" id="complaint-jump-card">
+      <div class="complaint-jump-title">민원예시 (누르면 해당 민원예시가 나와요)</div>
+      <div class="complaint-jump-grid" id="complaint-jump-grid"></div>
+    </div>
+
     <div class="card" style="border:2px solid var(--red);background:var(--red-bg);">
       <h2 style="color:var(--red);font-size:20px;line-height:1.35;text-align:center;font-weight:900;letter-spacing:-0.03em;margin:0 0 12px;">우리의 재산권을 지키기 위해<br>각자의 판단에 따라<br>민원으로 의견을 전달해 주세요.</h2>
       <p>역세권 시프트 사전검토 신청에 필요한 40% 동의율 등을 충족하더라도 정비구역 지정이 확정되는 것은 아닙니다.</p>
@@ -1216,21 +1264,6 @@
           <li><b>국민신문고 열기</b> → <b>민원신청</b> → 본인인증 로그인(카카오톡·휴대전화 등)</li>
           <li>연락처·주소 입력 → <b>민원 내용 작성</b> → 공개 여부 <b>‘아니요(비공개)’</b> 선택</li>
           <li>기관 선택에서 <b>‘서울특별시 영등포구’</b> 선택 → 신청 완료 <i>(조회는 나의 신문고 &gt; 민원)</i></li>
-        </ol>
-      </div>
-
-      <div class="info-tile">
-        <h3 style="margin-bottom:4px;">서울시 응답소</h3>
-        <p style="margin-bottom:8px;">지역: <b>본청(서울시)</b> · 분류: 시정일반 건의·질의 · 비공개</p>
-        <div class="btn-row" style="margin-bottom:10px;">
-          <span id="url-eungdapso" style="display:none;">https://eungdapso.seoul.go.kr</span><a class="btn primary" style="display:inline-flex;align-items:center;justify-content:center;text-decoration:none;" href="https://eungdapso.seoul.go.kr" target="_blank" rel="noopener">서울시 응답소 열기</a><button type="button" class="btn copy-btn" data-copy-target="url-eungdapso" data-copy-label="서울시 응답소 주소를" style="flex:0 0 auto;padding:0 12px;font-size:13px;">주소 복사</button>
-        </div>
-        <p style="margin:6px 0 8px;font-size:10.5px;line-height:1.45;color:var(--quiet);">※ Safari ‘개인정보 보호’ 모드에서는 본인인증·동의 후 화면이 깨질 수 있어, 일반 브라우저 탭이나 <b>주소 복사</b> 후 크롬·네이버 앱 이용을 권장합니다.</p>
-        <div class="compare-title" style="margin-bottom:6px;font-size:14px;">서울시 응답소 접수 방법</div>
-        <ol style="margin:0;padding-left:18px;font-size:14px;line-height:1.68;">
-          <li><b>응답소 열기</b> → <b>민원신청</b> → 회원 로그인 또는 비회원 휴대폰(PASS) 인증</li>
-          <li>지역 <b>‘본청(서울시)’</b> · 분류 <b>‘시정일반 건의·질의’</b> → <b>민원 내용 작성</b></li>
-          <li>민원사례 공개 <b>‘아니오(비공개)’</b> 선택 → 신청 완료 <i>(조회는 민원결과)</i></li>
         </ol>
       </div>
 
@@ -1535,16 +1568,8 @@
     "body": "저는 당산1동 236번지 일대 역세권장기전세사업을 반대하고 통합재개발을 지향하는 소유주입니다.\n\n주민들의 알 권리와 재산권 보호라는 공익적 목적에서 다음 사항을 질의드립니다.\n\n역세권 장기전세주택 사업의 사전검토 동의서는 소유주의 의사를 반영하는 중요한 문서이므로, 동의서의 유효성 검토 결과에 따라 어떠한 행정절차와 주민 보호조치가 이루어지는지 미리 확인하고자 합니다.\n\n【요청사항】\n\n1. 동의서 검토 결과 유효하지 않은 동의서가 확인되는 경우 해당 동의서의 제외 및 동의율 재산정 절차를 안내해 주시기 바랍니다.\n2. 재산정한 동의율이 사전검토 신청 요건에 미달하는 경우 신청 반려, 사업대상 제외 또는 이미 이루어진 사전검토 결과의 취소가 가능한지 확인해 주시기 바랍니다.\n3. 동의서 작성 또는 개인정보 처리와 관련하여 법령 위반 사항이 확인되는 경우, 관계기관의 조사 및 시정조치 절차를 안내해 주시기 바랍니다.\n4. 동의서의 유효성에 추가적인 확인이 필요한 경우 전체 동의서를 재검증하고, 확인 결과가 나올 때까지 후속 행정절차의 진행 여부를 검토할 수 있는지 안내해 주시기 바랍니다.\n5. 소유주의 실제 의사와 동의서 기재 내용이 일치하지 않는 경우 해당 소유주에 대한 개별 안내 및 정정 절차를 확인해 주시기 바랍니다.\n6. 개인정보 보호와 위반 예방을 위해 어떠한 관리·감독 및 보호조치가 이루어질 수 있는지 안내해 주시기 바랍니다.\n7. 유효하지 않은 동의서가 반영되어 이미 행정결정이 이루어진 경우, 해당 결정의 법적 성격을 확인하고 관계 법령에 따라 재검토·변경·취소가 가능한지 안내해 주시기 바랍니다.\n8. 동의서 검토 결과와 관련 행정조치 내용을 개인정보 및 법령상 비공개 사항을 제외한 범위에서 공식적으로 안내하고, 모든 소유주에게 전달할 수 있는 방안을 검토해 주시기 바랍니다.\n\n현 사업 단계에서 구청의 권한 범위 내에서 확인 및 필요한 행정조치를 검토해 주시고, 직접적인 조사·조치가 어려운 사항은 그 법적 근거와 소관 기관을 안내하거나 해당 기관으로 이송해 주시기 바랍니다.\n\n본 민원은 특정 개인이나 단체의 위법행위를 단정하거나 비방할 목적이 없으며, 소유주로서의 알 권리와 재산권을 보호하기 위해 동의서의 유효성 검토 및 그 결과에 따른 행정처리와 주민 보호 절차를 사전에 확인하고자 하는 것입니다.\n\n감사합니다.\n\n참고: 서울시 역세권 장기전세주택 건립 운영기준, 도시 및 주거환경정비법, 개인정보 보호법, 행정기본법 제18조"
   },
   {
-    "id": "c9",
-    "num": "민원 9",
-    "name": "추진준비위원회 명칭 및 정식 승인 여부 확인 요청",
-    "note": "",
-    "title": "당산동1가 236번지 일대 추진준비위원회 명칭 및 정식 승인 여부 확인 요청",
-    "body": "저는 당산1동 236번지 일대 역세권장기전세사업을 반대하고 통합재개발을 지향하는 소유주입니다.\n\n주민들의 알 권리와 재산권 보호라는 공익적 목적에서 다음 사항의 확인을 요청드립니다.\n\n사무실 간판에 기재된 명칭과 해당 단체의 실제 법적 지위 및 공식 승인 여부를 주민들이 명확하게 확인할 수 있도록 안내를 요청드립니다.\n\n「도시 및 주거환경정비법」 제31조에 따라 승인받은 조합설립추진위원회와 승인 전 자율적으로 구성된 추진준비단체는 법적 지위와 권한에 차이가 있으므로, 주민들이 해당 단체의 지위를 정확히 인지한 상태에서 동의 여부를 판단할 필요가 있다고 생각합니다.\n\n【요청사항】\n\n1. 해당 추진준비위원회가 도시정비법에 따른 정식 승인을 받은 단체인지, 승인 전 주민들이 자율적으로 구성한 준비단체인지 확인해 주시기 바랍니다.\n2. 현재 해당 단체의 사업 추진 단계와 법적 지위, 동의서 징구 및 사업 관련 활동의 범위를 공식적으로 안내해 주시기 바랍니다.\n3. 사무실 간판, 안내문, 홍보물 및 동의서 징구 자료에 기재된 명칭으로 인해 주민들이 정식 인가·승인을 받은 공식 기구로 오인할 가능성이 있는지 검토해 주시기 바랍니다.\n4. 주민들의 오인을 방지하기 위해 실제 승인 여부와 법적 지위를 명확하게 표시하도록 필요한 행정지도를 검토해 주시기 바랍니다.\n5. 해당 사무실 간판이 옥외광고물 관련 법령에 따른 허가 또는 신고 대상에 해당하는지 확인하고, 필요한 절차를 이행하였는지 검토해 주시기 바랍니다.\n6. 사업 관련 정보가 일부 소유주에게만 제공되거나 특정 대화방 참여 여부에 따라 정보 접근에 차이가 발생하는지 확인하고, 법령상 공개 가능한 범위에서 확인·정정된 내용과 공식 안내 자료가 모든 소유주에게 전달될 수 있도록 필요한 조치를 검토해 주시기 바랍니다.\n\n현 사업 단계에서 구청의 권한 범위 내에서 확인 및 필요한 행정조치를 검토해 주시고, 직접적인 조사·조치가 어려운 사항은 그 법적 근거와 소관 기관을 안내하거나 해당 기관으로 이송해 주시기 바랍니다.\n\n본 민원은 해당 단체의 명칭 사용이나 활동 자체가 위법하다고 단정하는 것이 아니며, 주민들이 정확한 사업 진행 단계와 단체의 법적 지위를 인지할 수 있도록 공식적인 사실 확인을 요청하는 것입니다.\n\n감사합니다.\n\n참고: 도시 및 주거환경정비법 제31조, 옥외광고물법 제3조"
-  },
-  {
     "id": "c10",
-    "num": "민원 10",
+    "num": "민원 9",
     "name": "설계·용역 업체의 참여·선정·계약 여부 확인 요청",
     "note": "",
     "title": "설계 및 용역 관련 업체의 참여·선정·계약 여부 확인 요청",
@@ -1552,11 +1577,19 @@
   },
   {
     "id": "c14",
-    "num": "민원 11",
+    "num": "민원 10",
     "name": "추진준비위원회 사무실 운영 주체 및 사업 준비 비용 확인 요청",
     "note": "",
     "title": "추진준비위원회 사무실 운영 주체 및 사업 준비 비용 확인 요청",
     "body": "저는 당산1동 236번지 일대 역세권장기전세사업을 반대하고 통합재개발을 지향하는 소유주입니다.\n\n주민들의 알 권리와 재산권 보호라는 공익적 목적에서 다음 사항의 확인을 요청드립니다.\n\n역세권 장기전세주택 사업 추진 과정에서 주민설명회 개최, 홍보물 제작, 사무실 운영 및 인력 활용 등에 비용이 발생할 수 있습니다.\n\n이에 사무실의 실제 운영 주체와 사업 준비 비용의 조달 방식, 향후 소유주들의 비용 부담 가능성에 대해 정확한 정보를 확인하고자 합니다.\n\n【요청사항】\n\n1. 현재 추진준비위원회 사무실의 임대차계약 명의 및 실제 운영 주체를 확인해 주시기 바랍니다.\n2. 사무실 보증금, 월세, 주민설명회 장소 대관료, 홍보물 제작비, 인건비 등 사업 준비 비용의 발생 여부 및 실제 부담 주체를 확인해 주시기 바랍니다.\n3. 사업 준비에 사용되는 자금의 조달 및 집행 방식과 자금 관리 책임자를 확인해 주시기 바랍니다.\n4. 사무실 운영과 관련하여 외부 업체 또는 제3자와의 계약관계, 비용 지원 또는 인력 지원이 있는지 확인해 주시기 바랍니다.\n5. 외부 자금 지원이나 차입이 이루어진 경우 계약 조건, 이자 및 상환 의무를 확인해 주시기 바랍니다.\n6. 사무실에서 소유주의 개인정보를 취급하는 경우 관리 주체와 적법한 처리 근거 및 개인정보 보호조치를 확인해 주시기 바랍니다.\n7. 사업 준비 비용이 향후 정식 추진위원회 또는 조합에 승계되거나 소유주들에게 부담될 가능성이 있는지, 이에 적용되는 법적 근거와 주민 동의 절차를 안내해 주시기 바랍니다.\n8. 사업이 중단되거나 추진 방식이 변경되는 경우 발생한 비용의 정산 방법과 최종 부담 주체를 확인해 주시기 바랍니다.\n9. 사업 준비 비용과 향후 비용 부담은 소유주들의 재산권에 영향을 미칠 수 있는 중요한 사항이므로, 법령상 공개 가능한 범위에서 확인 결과를 공식적인 서면 자료로 안내하고, 특정 대화방 참여 여부와 관계없이 모든 소유주에게 전달될 수 있도록 구청의 권한 범위 내에서 필요한 행정지도를 검토해 주시기 바랍니다.\n10. 현 단계에서 지출된 사업 준비 비용 및 차입금에 관한 관리·신고·공개 의무가 적용되는지, 기존 비용과 계약이 향후 정식 추진위원회 또는 조합에 승계되기 위한 법적 요건은 무엇인지 확인해 주시기 바랍니다.\n\n현 사업 단계에서 구청의 권한 범위 내에서 확인 및 필요한 행정조치를 검토해 주시고, 직접적인 조사·조치가 어려운 사항은 그 법적 근거와 소관 기관을 안내하거나 해당 기관으로 이송해 주시기 바랍니다.\n\n본 민원은 특정 개인이나 단체의 위법행위를 단정하거나 비방할 목적이 없으며, 소유주로서의 알 권리를 보장받고 향후 발생할 수 있는 비용 부담과 재산권에 관한 정확한 정보를 제공받기 위해 사실 확인을 요청하는 것입니다.\n\n감사합니다.\n\n참고 법령\n• 도시 및 주거환경정비법 제32조·제34조·제111조·제111조의2·제124조\n• 개인정보 보호법 제15조·제18조·제29조\n\n현 사업 단계에서의 적용 여부는 관계기관의 확인이 필요합니다."
+  },
+  {
+    "id": "c9",
+    "num": "민원 11",
+    "name": "추진준비위원회 명칭 및 정식 승인 여부 확인 요청",
+    "note": "",
+    "title": "당산동1가 236번지 일대 추진준비위원회 명칭 및 정식 승인 여부 확인 요청",
+    "body": "저는 당산1동 236번지 일대 역세권장기전세사업을 반대하고 통합재개발을 지향하는 소유주입니다.\n\n주민들의 알 권리와 재산권 보호라는 공익적 목적에서 다음 사항의 확인을 요청드립니다.\n\n사무실 간판에 기재된 명칭과 해당 단체의 실제 법적 지위 및 공식 승인 여부를 주민들이 명확하게 확인할 수 있도록 안내를 요청드립니다.\n\n「도시 및 주거환경정비법」 제31조에 따라 승인받은 조합설립추진위원회와 승인 전 자율적으로 구성된 추진준비단체는 법적 지위와 권한에 차이가 있으므로, 주민들이 해당 단체의 지위를 정확히 인지한 상태에서 동의 여부를 판단할 필요가 있다고 생각합니다.\n\n【요청사항】\n\n1. 해당 추진준비위원회가 도시정비법에 따른 정식 승인을 받은 단체인지, 승인 전 주민들이 자율적으로 구성한 준비단체인지 확인해 주시기 바랍니다.\n2. 현재 해당 단체의 사업 추진 단계와 법적 지위, 동의서 징구 및 사업 관련 활동의 범위를 공식적으로 안내해 주시기 바랍니다.\n3. 사무실 간판, 안내문, 홍보물 및 동의서 징구 자료에 기재된 명칭으로 인해 주민들이 정식 인가·승인을 받은 공식 기구로 오인할 가능성이 있는지 검토해 주시기 바랍니다.\n4. 주민들의 오인을 방지하기 위해 실제 승인 여부와 법적 지위를 명확하게 표시하도록 필요한 행정지도를 검토해 주시기 바랍니다.\n5. 해당 사무실 간판이 옥외광고물 관련 법령에 따른 허가 또는 신고 대상에 해당하는지 확인하고, 필요한 절차를 이행하였는지 검토해 주시기 바랍니다.\n6. 사업 관련 정보가 일부 소유주에게만 제공되거나 특정 대화방 참여 여부에 따라 정보 접근에 차이가 발생하는지 확인하고, 법령상 공개 가능한 범위에서 확인·정정된 내용과 공식 안내 자료가 모든 소유주에게 전달될 수 있도록 필요한 조치를 검토해 주시기 바랍니다.\n\n현 사업 단계에서 구청의 권한 범위 내에서 확인 및 필요한 행정조치를 검토해 주시고, 직접적인 조사·조치가 어려운 사항은 그 법적 근거와 소관 기관을 안내하거나 해당 기관으로 이송해 주시기 바랍니다.\n\n본 민원은 해당 단체의 명칭 사용이나 활동 자체가 위법하다고 단정하는 것이 아니며, 주민들이 정확한 사업 진행 단계와 단체의 법적 지위를 인지할 수 있도록 공식적인 사실 확인을 요청하는 것입니다.\n\n감사합니다.\n\n참고: 도시 및 주거환경정비법 제31조, 옥외광고물법 제3조"
   }
 ];
 
@@ -1726,10 +1759,14 @@ showToast(ok ? (label + " 복사했어요") : "복사에 실패했어요");
     compareRoot.appendChild(box);
   });
 
-  // Render complaints
+  // Render complaints (아코디언 전체 1~11 유지) + 상단 바로가기 10개 탭(민원 9 제외)
   var compRoot = document.getElementById("complaint-list");
+  var jumpRoot = document.getElementById("complaint-jump-grid");
+  var jumpBtns = [];
   if (compRoot) COMPLAINTS.forEach(function (c, idx) {
     var acc = el("div", "acc");
+    acc.id = "complaint-" + c.id;
+    acc.style.scrollMarginTop = "220px";
     var btn = el("button", "acc-btn");
     btn.type = "button";
     var left = el("div");
@@ -1758,6 +1795,21 @@ showToast(ok ? (label + " 복사했어요") : "복사에 실패했어요");
     acc.appendChild(btn);
     acc.appendChild(body);
     compRoot.appendChild(acc);
+
+    if (jumpRoot && c.id !== "c9") {
+      var jb = el("button", "complaint-jump-btn", c.num.replace(/\s+/g, " "));
+      jb.type = "button";
+      jb.setAttribute("data-target", acc.id);
+      jb.addEventListener("click", function () {
+        jumpBtns.forEach(function (b) { b.classList.toggle("active", b === jb); });
+        acc.classList.add("open");
+        var headerH = tabsWrap ? tabsWrap.getBoundingClientRect().height : 180;
+        var y = acc.getBoundingClientRect().top + window.scrollY - headerH - 12;
+        window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
+      });
+      jumpBtns.push(jb);
+      jumpRoot.appendChild(jb);
+    }
   });
 
   // Render FAQs
@@ -1837,6 +1889,25 @@ showToast(ok ? (label + " 복사했어요") : "복사에 실패했어요");
   if (_mp) _mp.addEventListener("click", function () {
     selectBox(document.getElementById("mayor-phone"), "번호를");
   });
+
+  // Hero 2-line statement edge-to-edge font fit
+  function fitHeroLead() {
+    var p = document.getElementById("hero-lead");
+    if (!p || !p.parentElement) return;
+    var maxW = p.parentElement.clientWidth - 4;
+    if (maxW <= 0) return;
+    var lo = 8, hi = 20, best = 10;
+    for (var i = 0; i < 14; i++) {
+      var mid = (lo + hi) / 2;
+      p.style.fontSize = mid.toFixed(2) + "px";
+      if (p.scrollWidth <= maxW) { best = mid; lo = mid; }
+      else { hi = mid; }
+    }
+    p.style.fontSize = best.toFixed(2) + "px";
+  }
+  fitHeroLead();
+  window.addEventListener("resize", fitHeroLead);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitHeroLead);
 
   // Notice text (removed)
 
